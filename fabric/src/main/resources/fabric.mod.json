@@ -21,7 +21,7 @@
     "simplekillcommand.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=${fabricLoader}",
     "minecraft": "=${minecraftVersion}",
     "java": ">=${javaVersion}"
   }

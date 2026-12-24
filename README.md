@@ -15,7 +15,7 @@ Install JDK 21 and JDK 25, and run Gradle with JDK 25.
 This builds Bukkit and the default Minecraft `1.21.11` mod variants. For another Minecraft version:
 
 ```shell
-./gradlew "-Pplatform=fabric" "-PminecraftVersion=26.3" :fabric:build
+./gradlew "-Pplatform=fabric" "-PminecraftVersion=26.4.1" :fabric:build
 ```
 
 Replace `fabric` with `forge` or `neoforge` for that loader. On Windows, use `gradlew.bat`.

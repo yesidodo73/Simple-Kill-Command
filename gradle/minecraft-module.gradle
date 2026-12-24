@@ -19,6 +19,7 @@ sourceSets.main.java {
 def properties = [version: project.version, minecraftVersion: mc, javaVersion: target.java,
                   forgeVersion: target.forge ?: "", forgeMajor: (target.forge ?: "0").tokenize('.')[0],
                   neoForgeVersion: target.neoforge]
+if (project.name == "fabric") { properties.fabricLoader = project.fabricLoader }
 processResources {
     filteringCharset = "UTF-8"
     inputs.properties(properties)

@@ -1,13 +1,17 @@
 def obfuscated = rootProject.targetVersion.java == 21
 apply plugin: obfuscated ? "net.fabricmc.fabric-loom-remap" : "net.fabricmc.fabric-loom"
+ext.fabricLoader = rootProject.targetVersion.fabric ?: "0.19.5"
 apply from: rootProject.file("gradle/minecraft-module.gradle")
+def (major, minor) = rootProject.minecraftVersion.tokenize('.')*.toInteger()
+def splitCommands = major > 26 || (major == 26 && minor >= 4)
+sourceSets.main.java.srcDir "src/${splitCommands ? 'modern' : 'legacy'}/java"
 dependencies {
     minecraft "com.mojang:minecraft:${rootProject.minecraftVersion}"
     if (obfuscated) {
         mappings loom.officialMojangMappings()
-        modImplementation "net.fabricmc:fabric-loader:0.19.5"
+        modImplementation "net.fabricmc:fabric-loader:${fabricLoader}"
     } else {
-        implementation "net.fabricmc:fabric-loader:0.19.5"
+        implementation "net.fabricmc:fabric-loader:${fabricLoader}"
     }
 }
 if (obfuscated) {

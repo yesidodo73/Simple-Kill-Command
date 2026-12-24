@@ -33,7 +33,7 @@ public final class KillCommands {
                 dispatcher.getRoot().getChildren().remove(existing);
             }
             dispatcher.register(Commands.literal(label)
-                    .requires(source -> PermissionChecks.hasPermission(source, settings.permissionLevel()))
+                    .requires(PermissionChecks.requireLevel(settings.permissionLevel()))
                     .executes(context -> execute(context.getSource(), settings)));
         }
     }
